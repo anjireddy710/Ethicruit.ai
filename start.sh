@@ -34,4 +34,5 @@ HEADLESS=true
 
 echo "Starting Ethicruit at $URL (Ctrl+C to stop)"
 exec .venv/bin/python -m streamlit run recruitbot.py \
-  --server.address localhost --server.port "$PORT" --server.headless "$HEADLESS"
+  --server.address localhost --server.port "$PORT" --server.headless "$HEADLESS" \
+  --server.showEmailPrompt false

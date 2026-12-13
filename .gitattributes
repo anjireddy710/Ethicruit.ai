@@ -1,0 +1,3 @@
+# Keep the line endings each system needs
+*.sh text eol=lf
+*.bat text eol=crlf
