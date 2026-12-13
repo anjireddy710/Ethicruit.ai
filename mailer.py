@@ -6,7 +6,7 @@ Credentials are never hard-coded. They come from Streamlit secrets
     GMAIL_ADDRESS       the Gmail account that sends the email
     GMAIL_APP_PASSWORD  a 16-character Google App Password (not the normal password)
     RECRUITER_EMAIL     optional: who gets a copy of every confirmation (defaults to GMAIL_ADDRESS)
-    MAIL_FROM_NAME      optional: sender display name (defaults to "Ethic Core Recruiting")
+    MAIL_FROM_NAME      optional: sender display name (defaults to "Ethicruit Recruiting")
     TIMEZONE            optional: IANA timezone for interview times (defaults to America/Los_Angeles)
 """
 import smtplib
@@ -31,7 +31,7 @@ class MailConfig:
     address: str
     app_password: str
     recruiter: str
-    from_name: str = "Ethic Core Recruiting"
+    from_name: str = "Ethicruit Recruiting"
 
     @property
     def ready(self) -> bool:
@@ -81,7 +81,7 @@ def build_ics(iv: Interview, organizer: str, organizer_name: str) -> str:
         description += f"\n\nNotes: {iv.notes}"
     lines = [
         "BEGIN:VCALENDAR",
-        "PRODID:-//Ethic Core//Interview Scheduler//EN",
+        "PRODID:-//Ethicruit//Interview Scheduler//EN",
         "VERSION:2.0",
         "CALSCALE:GREGORIAN",
         "METHOD:REQUEST",
