@@ -18,7 +18,7 @@ from mailer import EmailError, Interview, MailConfig, send_interview_confirmatio
 LOGO_PNG = str(Path(__file__).parent / "assets" / "logo.png")
 st.set_page_config(page_title="Ethicruit · Talent Intelligence Platform", page_icon=LOGO_PNG, layout="wide")
 
-CAREERS_URL = "https://www.iconma.com/career"
+CAREERS_URL = "https://www.linkedin.com/in/ethicruit/"
 LINKEDIN_URL = "https://www.linkedin.com/in/ethicruit/"
 
 
@@ -387,20 +387,19 @@ header[data-testid="stHeader"] { display: none; }
 
 def sign_in_page():
     st.markdown(LOGIN_CSS, unsafe_allow_html=True)
-    left, right = st.columns([1.12, 1], gap="large", vertical_alignment="center")
+    left, right = st.columns([1.12, 1], gap="medium", vertical_alignment="center")
     with left:
-        feats = "".join(f'<div class="lg-feat"><b>{icon(i, 18)}</b>{t}</div>' for i, t in [
+        feats = "".join(f'<div class="lg-feat"><b>{icon(i, 20)}</b>{t}</div>' for i, t in [
             ("target", "Skills-first match scores for every resume"),
             ("calendar", "Interviews booked with calendar invites"),
             ("shield", "Fair, consistent screening on merit")])
         render(f"""<div class="lg-hero">
           <div class="lg-brand"><div class="lg-logo">{icon("core", 32)}</div>
-            <div><div class="lg-word"><span>Ethic</span> Core</div><div class="lg-tag">Talent Intelligence</div></div></div>
+            <div><div class="lg-word"><span>Ethicruit</span></div><div class="lg-tag">An Integrated excellence</div></div></div>
           <div class="lg-main">
-            <div class="lg-pill"><i></i>Recruiter workspace</div>
-            <div class="lg-h1">Hire on merit.<br><em>Match on skills.</em></div>
-            <p class="lg-sub">Parse resumes in seconds, score candidates against any job description,
-               and book interviews, all in one place.</p>
+            <div class="lg-pill"><i></i>Intelligent Recruitment</div>
+            <div class="lg-h1">We find the right work place.</div>
+            <p class="lg-sub">Fully Integreated recruitment workflow.</p>
             <div class="lg-feats">{feats}</div>
             <div class="lg-card"><div class="lg-score">83%</div>
               <div style="flex:1"><div class="t">Strong match · 5 of 6 skills</div>
@@ -430,7 +429,7 @@ def sign_in_page():
                 st.error("This email doesn't have access to Ethicruit.", icon=":material/error:")
             render(f"""<div class="lg-secure">{icon("shield", 18)}
                        <div>Access is limited to approved recruiter emails. Need access? Ask your Ethicruit admin.</div></div>
-                       <div class="lg-links"><span>Ethicruit · Talent Intelligence</span>
+                       <div class="lg-links"><span>Ethicruit · An integrated excellence</span>
                        <span>Ethicruit v2.0</span></div>""")
 
 
