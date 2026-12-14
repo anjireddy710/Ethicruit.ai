@@ -535,22 +535,6 @@ def split_skills(value):
 # ===============================
 # PARSING & MATCHING
 # ===============================
-SKILLS = ["Python", "Java", "SQL", "C++", "Machine Learning", "AI", "JavaScript", "React", "Angular",
-          "Node.js", "HTML", "CSS", "Docker", "Kubernetes", "AWS", "Lambda", "S3", "Azure", "GCP",
-          "Cloud", "Agile", "Scrum", "Project Management"]
-_CANONICAL = {s.lower(): s for s in SKILLS}
-# Whole-word matching so "AI" doesn't match inside "maintain" and "Java" doesn't match inside "JavaScript".
-_SKILL_RE = re.compile(
-    r"(?<![\w+#])(" + "|".join(re.escape(s) for s in sorted(SKILLS, key=len, reverse=True)) + r")(?![\w+#])",
-    re.IGNORECASE,
-)
-
-
-def extract_skills(text):
-    found = {_CANONICAL[m.lower()] for m in _SKILL_RE.findall(text)}
-    return [s for s in SKILLS if s in found]
-
-
 def parse_resume_text(text):
     name = re.findall(r"([A-Z][a-z]+\s[A-Z][a-z]+)", text)
     email = re.findall(r"[\w\.-]+@[\w\.-]+", text)
