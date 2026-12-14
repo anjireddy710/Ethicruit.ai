@@ -674,7 +674,7 @@ def stepper(steps):
 # ===============================
 with st.sidebar:
     render(f"""<div class="side-brand"><div class="logo">{icon("core", 26)}</div>
-               <div><div class="wordmark"><span class="wm-light">Ethic</span> Core</div><div class="side-sub">Talent Intelligence</div></div></div>
+               <div><div class="wordmark"><span class="wm-light">Ethicruit</div><div class="side-sub">An integrated excellence</div></div></div>
                <div class="side-label">Candidate resume</div>""")
     resume_file = st.file_uploader("Upload Resume (PDF/DOCX)", type=["pdf", "docx"],
                                    label_visibility="collapsed")
@@ -724,7 +724,7 @@ with st.sidebar:
                        </div>""")
 
     render('<div class="side-label">Resources</div>')
-    st.link_button("ICONMA Careers", CAREERS_URL, icon=":material/open_in_new:", width="stretch")
+    st.link_button("Ethicruit Careers", CAREERS_URL, icon=":material/open_in_new:", width="stretch")
     st.link_button("LinkedIn Careers", LINKEDIN_URL, icon=":material/business_center:", width="stretch")
     me = st.session_state.get("auth_user", "")
     if me:
