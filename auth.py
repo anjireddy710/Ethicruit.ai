@@ -1,4 +1,4 @@
-"""Email-only sign-in for Ethic Core.
+"""Email-only sign-in for Ethicruit.
 
 The allowed emails live in the ALLOWED_EMAILS setting (secrets.toml locally, an environment variable
 on Render), comma separated, so they aren't published in this public repo:

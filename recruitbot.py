@@ -1,4 +1,4 @@
-"""Ethic Core — fair, skills-first hiring assistant (Streamlit)."""
+"""Ethicruit — fair, skills-first hiring assistant (Streamlit)."""
 import html
 import os
 import re
@@ -16,9 +16,9 @@ from auth import check_email, parse_emails
 from mailer import EmailError, Interview, MailConfig, send_interview_confirmation
 
 LOGO_PNG = str(Path(__file__).parent / "assets" / "logo.png")
-st.set_page_config(page_title="Ethic Core · Talent Intelligence Platform", page_icon=LOGO_PNG, layout="wide")
+st.set_page_config(page_title="Ethicruit · Talent Intelligence Platform", page_icon=LOGO_PNG, layout="wide")
 
-CAREERS_URL = "https://www.iconma.com/career"
+CAREERS_URL = "https://www.linkedin.com/in/ethicruit/"
 LINKEDIN_URL = "https://www.linkedin.com/in/ethicruit/"
 
 
@@ -33,7 +33,7 @@ def setting(name, default=""):
 
 MAIL = MailConfig(address=setting("GMAIL_ADDRESS"), app_password=setting("GMAIL_APP_PASSWORD").replace(" ", ""),
                   recruiter=setting("RECRUITER_EMAIL"),
-                  from_name=setting("MAIL_FROM_NAME", "Ethic Core Recruiting"))
+                  from_name=setting("MAIL_FROM_NAME", "Ethicruit Recruiting"))
 TZ_NAME = setting("TIMEZONE", "America/Los_Angeles")
 try:
     TZ = ZoneInfo(TZ_NAME)
@@ -387,20 +387,19 @@ header[data-testid="stHeader"] { display: none; }
 
 def sign_in_page():
     st.markdown(LOGIN_CSS, unsafe_allow_html=True)
-    left, right = st.columns([1.12, 1], gap="large", vertical_alignment="center")
+    left, right = st.columns([1.12, 1], gap="medium", vertical_alignment="center")
     with left:
-        feats = "".join(f'<div class="lg-feat"><b>{icon(i, 18)}</b>{t}</div>' for i, t in [
+        feats = "".join(f'<div class="lg-feat"><b>{icon(i, 20)}</b>{t}</div>' for i, t in [
             ("target", "Skills-first match scores for every resume"),
             ("calendar", "Interviews booked with calendar invites"),
             ("shield", "Fair, consistent screening on merit")])
         render(f"""<div class="lg-hero">
           <div class="lg-brand"><div class="lg-logo">{icon("core", 32)}</div>
-            <div><div class="lg-word"><span>Ethic</span> Core</div><div class="lg-tag">Talent Intelligence</div></div></div>
+            <div><div class="lg-word"><span>Ethicruit</span></div><div class="lg-tag">An Integrated excellence</div></div></div>
           <div class="lg-main">
-            <div class="lg-pill"><i></i>Recruiter workspace</div>
-            <div class="lg-h1">Hire on merit.<br><em>Match on skills.</em></div>
-            <p class="lg-sub">Parse resumes in seconds, score candidates against any job description,
-               and book interviews, all in one place.</p>
+            <div class="lg-pill"><i></i>Intelligent Recruitment</div>
+            <div class="lg-h1">We find the right work place.</div>
+            <p class="lg-sub">Fully Integreated recruitment workflow.</p>
             <div class="lg-feats">{feats}</div>
             <div class="lg-card"><div class="lg-score">83%</div>
               <div style="flex:1"><div class="t">Strong match · 5 of 6 skills</div>
@@ -411,7 +410,7 @@ def sign_in_page():
     with right:
         render(f"""<div class="lg-formhead"><div class="lg-key">{icon("lock", 22)}</div>
                    <div class="lg-eyebrow">Welcome back</div>
-                   <div class="lg-title">Sign in to Ethic Core</div>
+                   <div class="lg-title">Sign in to Ethicruit</div>
                    <p class="lg-desc">Enter your work email to open your recruiter workspace.</p></div>""")
         with st.container(key="signin_wrap"):
             if not ALLOWED:
@@ -427,11 +426,11 @@ def sign_in_page():
                 if user:
                     st.session_state.auth_user = user
                     st.rerun()
-                st.error("This email doesn't have access to Ethic Core.", icon=":material/error:")
+                st.error("This email doesn't have access to Ethicruit.", icon=":material/error:")
             render(f"""<div class="lg-secure">{icon("shield", 18)}
-                       <div>Access is limited to approved recruiter emails. Need access? Ask your Ethic Core admin.</div></div>
-                       <div class="lg-links"><span>Ethicruit · Talent Intelligence</span>
-                       <span>Ethic Core v2.0</span></div>""")
+                       <div>Access is limited to approved recruiter emails. Need access? Ask your Ethicruit admin.</div></div>
+                       <div class="lg-links"><span>Ethicruit · An integrated excellence</span>
+                       <span>Ethicruit v2.0</span></div>""")
 
 
 # Removing someone from ALLOWED_EMAILS signs them out on their next click.
@@ -585,10 +584,10 @@ def find_job_matches(candidate_skills, jd_text):
 faq_responses = {
     "what are the roles open": f"Please visit [ICONMA Careers]({CAREERS_URL}) for open positions.",
     "application status": "You can track your application status via our career portal or by contacting HR.",
-    "resume shortlisted": "Ethic Core will notify you once your resume is shortlisted for the next round.",
+    "resume shortlisted": "Ethicruit will notify you once your resume is shortlisted for the next round.",
     "skills required": "The skills vary by role, but common ones include Python, SQL, Java, and problem-solving.",
     "process timeline": "The typical hiring process takes 2–3 weeks including interviews and feedback.",
-    "pay range": "Compensation is role-dependent. Ethic Core can provide details once you reach the HR round.",
+    "pay range": "Compensation is role-dependent. Ethicruit can provide details once you reach the HR round.",
     "visa": "Yes, we accept H1B and OPT candidates depending on the client’s requirements.",
     "client": "The client details will be disclosed once you progress to the next stage of hiring.",
 }
@@ -601,7 +600,7 @@ def bot_reply(user_input):
             return answer
 
     if "hello" in q or q.strip() in {"hi", "hey"}:
-        return ("Hello! I’m Ethic Core. I can parse resumes, check job matches, answer FAQs, "
+        return ("Hello! I’m Ethicruit. I can parse resumes, check job matches, answer FAQs, "
                 "and schedule initial conversations with recruiters.")
     if "schedule" in q or "interview" in q:
         return "Sure! Open the **Schedule** tab to book an interview slot with a recruiter."
@@ -633,7 +632,7 @@ def handle_message(text):
 if "messages" not in st.session_state:
     st.session_state.messages = [{
         "role": "assistant",
-        "content": "Hi there, I'm Ethic Core. Are you looking for a job?",
+        "content": "Hi there, I'm Ethicruit. Are you looking for a job?",
     }]
 
 
@@ -747,7 +746,7 @@ with st.sidebar:
         for k in list(st.session_state.keys()):
             del st.session_state[k]
         st.rerun()
-    render('<div class="side-foot">Ethic Core v2.0 · Data stored locally</div>')
+    render('<div class="side-foot">Ethicruit v2.0 · Data stored locally</div>')
 
 
 # ===============================
@@ -765,7 +764,7 @@ avg_skills = f"{sum(skill_counts) / len(skill_counts):.1f}" if skill_counts else
 
 render(f"""
 <div class="topbar">
-  <div class="crumbs"><b>Ethic Core</b><span>/</span>Recruiter Assistant</div>
+  <div class="crumbs"><b>Ethicruit</b><span>/</span>Recruiter Assistant</div>
   <div class="status"><span class="dot"></span>Assistant online</div>
 </div>
 <div class="hero"><div class="hero-grid"></div>

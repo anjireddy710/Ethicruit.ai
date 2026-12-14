@@ -2,7 +2,7 @@
 
 **Hire on merit. Match on skills.**
 
-Ethic Core is a recruiting assistant built with [Streamlit](https://streamlit.io). It reads resumes, scores candidates purely on their skills against any job description, answers common candidate questions, and books recruiter interviews, sending each candidate an email confirmation with a calendar invite.
+Ethicruit is a recruiting assistant built with [Streamlit](https://streamlit.io). It reads resumes, scores candidates purely on their skills against any job description, answers common candidate questions, and books recruiter interviews, sending each candidate an email confirmation with a calendar invite.
 
 🌐 **Live app:** https://ethicruit.onrender.com · 💼 [LinkedIn](https://www.linkedin.com/in/ethicruit/)
 
@@ -11,7 +11,7 @@ Ethic Core is a recruiting assistant built with [Streamlit](https://streamlit.io
 ## ✨ Features
 
 ### 📄 Resume parsing
-Upload a **PDF** or **DOCX** resume in the left panel. Ethic Core extracts:
+Upload a **PDF** or **DOCX** resume in the left panel. Ethicruit extracts:
 - **Name**: the first pair of capitalised words
 - **Email**: the first email address found
 - **Skills**: whole-word matches against 23 tracked skills (Python, Java, SQL, C++, Machine Learning, AI, JavaScript, React, Angular, Node.js, HTML, CSS, Docker, Kubernetes, AWS, Lambda, S3, Azure, GCP, Cloud, Agile, Scrum, Project Management)
@@ -28,7 +28,7 @@ A progress stepper in the header tracks the steps: upload resume → add job des
 ### 💬 Assistant (chat)
 A rule-based chat assistant (no external AI service) with one-click suggested questions:
 
-| If the message contains… | Ethic Core replies with… |
+| If the message contains… | Ethicruit replies with… |
 |---|---|
 | `what are the roles open` | Link to the careers page |
 | `application status` | How to track an application |
@@ -74,7 +74,7 @@ KPI cards show total candidates, interviews booked, upcoming interviews, and ave
 
 ```
 Recruitbot/
-├── recruitbot.py                 # The Ethic Core Streamlit app (UI, parsing, matching, database)
+├── recruitbot.py                 # The Ethicruit Streamlit app (UI, parsing, matching, database)
 ├── mailer.py                     # Interview confirmation emails + calendar invites via Gmail SMTP
 ├── auth.py                       # Email-only sign-in (allowed-email list)
 ├── site/                         # ethicruit.com: redirects visitors to the app sign-in (Render Static Site)
@@ -83,7 +83,7 @@ Recruitbot/
 ├── .streamlit/
 │   ├── config.toml               # Theme (colours, font, dark sidebar)
 │   └── secrets.toml.example      # Template for private settings (copy to secrets.toml)
-├── app.py                        # Older ICONMA version of the app (not used by Ethic Core)
+├── app.py                        # Older ICONMA version of the app (not used by Ethicruit)
 ├── .github/workflows/
 │   └── python-app.yml            # GitHub Actions: flake8 lint + pytest
 └── README.md
