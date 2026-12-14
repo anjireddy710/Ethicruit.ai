@@ -14,6 +14,7 @@ from PyPDF2 import PdfReader
 
 from auth import check_email, parse_emails
 from mailer import EmailError, Interview, MailConfig, send_interview_confirmation
+from skills import SKILLS, extract_skills
 
 LOGO_PNG = str(Path(__file__).parent / "assets" / "logo.png")
 st.set_page_config(page_title="Ethicruit · Talent Intelligence Platform", page_icon=LOGO_PNG, layout="wide")
@@ -534,20 +535,7 @@ def split_skills(value):
 # ===============================
 # PARSING & MATCHING
 # ===============================
-SKILLS = ["Python", "Java", "SQL", "C++", "Machine Learning", "AI", "JavaScript", "React", "Angular",
-          "Node.js", "HTML", "CSS", "Docker", "Kubernetes", "AWS", "Lambda", "S3", "Azure", "GCP",
-          "Cloud", "Agile", "Scrum", "Project Management"]
-_CANONICAL = {s.lower(): s for s in SKILLS}
-# Whole-word matching so "AI" doesn't match inside "maintain" and "Java" doesn't match inside "JavaScript".
-_SKILL_RE = re.compile(
-    r"(?<![\w+#])(" + "|".join(re.escape(s) for s in sorted(SKILLS, key=len, reverse=True)) + r")(?![\w+#])",
-    re.IGNORECASE,
-)
-
-
-def extract_skills(text):
-    found = {_CANONICAL[m.lower()] for m in _SKILL_RE.findall(text)}
-    return [s for s in SKILLS if s in found]
+# Skill list and extraction live in skills.py (SKILLS, extract_skills).
 
 
 def parse_resume_text(text):
