@@ -14,6 +14,7 @@ from PyPDF2 import PdfReader
 
 from auth import check_email, parse_emails
 from mailer import EmailError, Interview, MailConfig, send_interview_confirmation
+from skills import SKILLS, extract_skills
 
 LOGO_PNG = str(Path(__file__).parent / "assets" / "logo.png")
 st.set_page_config(page_title="Ethicruit · Talent Intelligence Platform", page_icon=LOGO_PNG, layout="wide")
