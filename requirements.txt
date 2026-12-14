@@ -5,3 +5,4 @@ PyPDF2
 pillow
 certifi
 tzdata; sys_platform == "win32"
+rapidfuzz
